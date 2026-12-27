@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\K}[2]{K_{#1}[#2]}
+\title{Clique universality in London's degree-preserving Builder--Chooser game}
+\author{Private research note for verification}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For each $k\ge3$, Builder can force $K_k$ from an explicit complete bipartite seed in the degree-preserving Builder--Chooser game. Builder can also force two disjoint $k$-cliques with a single matching assigning every core vertex a distinct, non-core support. This gives affirmative answers to Conjectures 7.2 and 7.5 of London. The key step splits every part of a complete multipartite graph in half. A perfect matching across the halves makes a new vertex universal to both surviving cores, without deleting a required edge from either. The construction is certified in Lean 4. The seed sizes and times below are upper bounds, not optimality claims.
+\end{abstract}
+\section{The game}
+A seed is a finite simple undirected graph. In each round Builder selects a matching $M$, removes its edges, introduces one new vertex, and joins it to every endpoint of $M$. All unmatched old edges remain at this intermediate stage. Builder then partitions its entire edge set into two disjoint sets; Chooser keeps either one. All vertices, including isolated ones, remain on the board. A target is a subgraph, not necessarily induced. Following London~\cite{London}, write $\rho(k)$ for the minimum time to force $K_k$ over all triangle-free seeds, taking infinity if there are none.
+\begin{theorem}
+For every $k\ge3$, $\rho(k)<\infty$. Moreover, from some triangle-free seed Builder can force two vertex-disjoint $k$-cliques, with a matching that pairs every vertex of either clique with a different vertex outside both cliques.
+\end{theorem}
+The first statement is Conjecture 7.2. The second is stronger than Conjecture 7.5, which assumes that a single clique is already forceable. We prove these claims by forcing complete multipartite subgraphs. Write $\K{r}{m}$ for a complete $r$-partite graph with $m$ vertices per part.
+\section{The rotating matching}
+Suppose the designated subgraph has $r\ge2$ old parts, each with $2m$ vertices, together with $t$ vertices in a new, partially built part. Every required cross-part edge exists; no assumption is made on surplus edges. Split each old part into $m$ left vertices and $m$ right vertices. With $p$ modulo $r$ and $1\le i\le m$, choose the matching
+\[
+       L_{p,i}\,R_{p+1,i}.
+\]
+It is legal: the two endpoints belong to distinct old parts, and cyclic permutation uses each old vertex once. None of the $t$ new-part vertices is matched. The intermediate graph has a fresh apex adjacent to every old vertex. No edge required inside the left core or inside the right core was removed; all old-part to new-part links also remain.
+\par Make one part of the partition the set of \emph{all} intermediate edges incident to at least one right-core vertex. Make the other part its complement. The first choice preserves the right core plus every one of the $t$ previously accumulated vertices and the fresh apex; the second preserves the analogous left subgraph plus the same $t+1$ vertices. The $t+1$ shared vertices all belong to one new part, so no edge between two shared vertices is required in both outputs. This is why sharing them is legitimate even though the two edge sets must be disjoint. Extraneous intermediate edges have been assigned by the partition rule and cause no problem.
+\begin{lemma}
+Starting with any board containing $\K{r}{n2^n}$, Builder forces a board containing $\K{r+1}{n}$ in $n$ rounds, for $r\ge2$ and $n\ge1$.
+\end{lemma}
+\begin{proof}
+Begin with an empty new part. Apply the rotating matching $n$ times. The old part sizes halve at every round and the new part grows by one. Thus the final old sizes are $n$ and the new size is also $n$, whatever the choices.
+\end{proof}
+\section{Iteration and supports}
+Define $N_0(m)=m$, $T_0(m)=0$, and
+\[
+ N_{s+1}(m)=N_s(m2^m),\qquad
+ T_{s+1}(m)=T_s(m2^m)+m.
+\]
+By induction on $s$, the seed $K_{N_s(m),N_s(m)}$ forces $\K{s+2}{m}$ in $T_s(m)$ rounds. Indeed, the first phase forces $\K{s+2}{m2^m}$ by the induction hypothesis; the lemma supplies the last $m$ rounds. All the numbers are finite, and the initial graph is bipartite, hence triangle-free. Choosing $s=k-2$, $m=1$ proves clique universality.
+\par For compatible support use $m=4$. Label the four vertices in each of the $k$ parts by columns $0,1,2,3$. Columns 0 and 1 each give a complete $k$-vertex subgraph and have no common vertex. For every part $p$, match $(p,0)$ to $(p+1,2)$ and $(p,1)$ to $(p+1,3)$, with indices modulo $k$. These are edges because $k\ge2$. They form a matching by injectivity of cyclic rotation. No partner belongs to either clique and all partners are distinct. This proves the second assertion. By choosing distinct vertices in a sufficiently large forceable clique one may also force any prescribed finite graph as a (not necessarily induced) subgraph.
+\par For example, to force $K_5$, the scheme progresses from $K_{2048,2048}$ to $\K{3}{8}$ in eight rounds, then to $\K{4}{2}$ in two, then to $\K{5}{1}$ in one. Thus a 4096-vertex triangle-free seed gives $\rho(5)\le11$. This does not determine the least possible seed or the optimal time. We do not claim a sharp general growth rate.
+\paragraph{Formal verification.}
+The companion source defines a graph by a symmetric irreflexive adjacency relation. Matching edges are old edges with unique partners. On vertex type $V$, growth changes the type to $\mathrm{Option}(V)$: all old vertices survive, and exactly one new vertex is added. The two edge sets are a symmetric predicate on the intermediate graph and its complement. A strategy explicitly quantifies over both choices at every round. The final theorems exhibit a seed on $\mathrm{Fin}(2)\times\mathrm{Fin}(N)$ and a natural time bound for every $k\ge3$. Copies are injective edge-preserving maps; inducedness is not assumed. The proof does not test a finite list of $k$. In a clean Lean 4.12.0 build the declarations \texttt{London.conjecture\_7\_2}, \texttt{London.conjecture\_7\_5} and \texttt{London.milestone\_five} require only \texttt{propext} and \texttt{Quot.sound}. No external proof or mathematical axiom is supplied for the construction. This is a private AI-assisted draft; peer review and absolute priority are separate from formal proof checking.
+\begin{thebibliography}{1}
+\bibitem{London} A. London, \emph{A Degree-Preserving Builder--Chooser Game}, arXiv:2605.26695 (2026), Definitions 2.1--2.2, Conjectures 7.2 and 7.5, and Section 8. \url{https://arxiv.org/abs/2605.26695}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,193 @@
+[
+  {
+    "caso": "01_london",
+    "status": "Integral",
+    "modulos": [
+      "Game",
+      "Split",
+      "Phase",
+      "Main"
+    ],
+    "modulo_alvo": "Main",
+    "declaracoes": [
+      "London.conjecture_7_2",
+      "London.conjecture_7_5",
+      "London.milestone_five"
+    ],
+    "interpretacao": "Conjecturas 7.2 e 7.5 para toda clique de tamanho k≥3; K₅ em até 11 rodadas, sem otimalidade.",
+    "limites": []
+  },
+  {
+    "caso": "02_supertokens",
+    "status": "Integral no recorte",
+    "modulos": [
+      "Core",
+      "Witness",
+      "Serial",
+      "Prepare",
+      "Far",
+      "Antipodes",
+      "Double",
+      "MainResult",
+      "Triangle",
+      "Theorem",
+      "Diameter"
+    ],
+    "modulo_alvo": "Diameter",
+    "declaracoes": [
+      "Supertokens.diameter_bound_iff",
+      "Supertokens.paper_diameter"
+    ],
+    "interpretacao": "Diâmetro exato 2n−1 para quatro fichas distintas, capacidade dois e ciclo ímpar n≥3; não toda a Conjectura 4.5.",
+    "limites": []
+  },
+  {
+    "caso": "03_riis",
+    "status": "Integral na nova contribuição",
+    "modulos": [
+      "Score",
+      "Model",
+      "History",
+      "Machine0",
+      "Machine1",
+      "Machine2",
+      "Machine3",
+      "Machine4",
+      "Win0",
+      "Win1",
+      "Win2",
+      "Win3",
+      "Win4",
+      "Main"
+    ],
+    "modulo_alvo": "Main",
+    "declaracoes": [
+      "Coin.riis_five_at_most_eleven"
+    ],
+    "interpretacao": "Existência de um ciclo estrito de cinco palavras de comprimento máximo 11, com perfis distintos.",
+    "limites": [
+      "Igualdade L(5)=11 usa o limite inferior computacional de Riis (§2), não formalizado aqui."
+    ]
+  },
+  {
+    "caso": "04_wagner",
+    "status": "Integral na refutação",
+    "modulos": [
+      "Wagner"
+    ],
+    "modulo_alvo": "Wagner",
+    "declaracoes": [
+      "Wagner.negative_answer",
+      "Wagner.not_pack"
+    ],
+    "interpretacao": "Existência da obstrução: grafo simples subcúbico, todo grau 3 em triângulo ou quadrado, sem coloração (1,2,2,2,2).",
+    "limites": [
+      "Minimalidade tem prova escrita; classificação das duas obstruções de ordem oito tem censo independente, não Lean."
+    ]
+  },
+  {
+    "caso": "05_packing",
+    "status": "Integral",
+    "modulos": [
+      "Graph",
+      "Structure",
+      "Quotient",
+      "Marks",
+      "Certificate",
+      "Semantic",
+      "Cyclic",
+      "Tiles",
+      "Sharp",
+      "Coordinates",
+      "MarkCycles",
+      "Caps",
+      "Restore",
+      "Area",
+      "Glue",
+      "LineFacts",
+      "CycleArea",
+      "PathArea",
+      "Literal",
+      "Final"
+    ],
+    "modulo_alvo": "Final",
+    "declaracoes": [
+      "ElZeinMortada.packing_four",
+      "ElZeinMortada.conjecture_1",
+      "ElZeinMortada.optimality"
+    ],
+    "interpretacao": "Todo grafo simples finito 0-saturado, subcúbico e com cada cúbico em triângulo ou quadrado admite (1,2,3,4); seis vértices mostram que quatro podem ser necessárias.",
+    "limites": [
+      "Conjectura 1 do arXiv:2603.25113, não a primeira pergunta do outro artigo de El Zein e Mortada refutada por Wagner."
+    ]
+  },
+  {
+    "caso": "06_rose",
+    "status": "Integral no recorte",
+    "modulos": [
+      "Spectral",
+      "Cyclic",
+      "Sparsity",
+      "TwoSpokes",
+      "OddSpokes",
+      "Involution",
+      "EvenSpokes",
+      "Bicirculants",
+      "LiteralTwo",
+      "Structure",
+      "Presentation",
+      "OneInternal",
+      "LiteralOne",
+      "ThreeInternal",
+      "LiteralThree",
+      "Cases",
+      "OddBipartite",
+      "FourSpokesEven",
+      "FourLiteral",
+      "ConnectedParity",
+      "FourCombined",
+      "Rose",
+      "FourIso",
+      "OrbitPresentation",
+      "Classification",
+      "OrdinaryOrbits",
+      "PaperOrbit"
+    ],
+    "modulo_alvo": "PaperOrbit",
+    "declaracoes": [
+      "BiGraph.ordinary_prime_power_iff",
+      "BiGraph.ordinary_self_reverse",
+      "BiGraph.rose_window_parameters"
+    ],
+    "interpretacao": "Bicirculante simples conexo 4-regular, com duas órbitas de tamanho n, uma potência de primo ≥3: é distance magic se e somente se é W(n); os casos positivos admitem rotulação autoinversa.",
+    "limites": [
+      "Não resolve todos os tamanhos nem a família (iii) de Rozman."
+    ],
+    "mathlib": true
+  },
+  {
+    "caso": "07_miyadera",
+    "status": "Integral no recorte",
+    "modulos": [
+      "Transfer",
+      "Walk",
+      "Profile",
+      "Certificate",
+      "Sign",
+      "Semantics",
+      "Main",
+      "TeacherFinal"
+    ],
+    "modulo_alvo": "TeacherFinal",
+    "declaracoes": [
+      "M.sign_all",
+      "M.words_nodup",
+      "M.literal_total",
+      "M.teacher_unique"
+    ],
+    "interpretacao": "Todo comprimento ímpar n≥9: no gabarito com um V a mais e sem três iguais consecutivos, a estratégia ótima única é F na terceira e antepenúltima e V nas demais.",
+    "limites": [
+      "Certificado por recorrência inteira, sem Fourier ou Arb. Não abrange pesos arbitrários da Conjectura 8.1."
+    ]
+  }
+]

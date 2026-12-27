@@ -1,0 +1,39 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+lean -j 1 -t 0 -o Transfer.olean Transfer.lean
+
+lean -j 1 -t 0 -o Walk.olean Walk.lean
+
+lean -j 1 -t 0 -o Profile.olean Profile.lean
+
+lean -j 1 -t 0 -o Certificate.olean Certificate.lean
+
+lean -j 1 -t 0 -o Sign.olean Sign.lean
+'M.sign_all' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Semantics.olean Semantics.lean
+Semantics.lean:36:33: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+lean -j 1 -t 0 -o Main.olean Main.lean
+'M.positive_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M.one_surplus_unique_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o TeacherFinal.olean TeacherFinal.lean
+'M.words_nodup' depends on axioms: [propext, Quot.sound]
+'M.teacher_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 AuditScopeFresh.lean
+M.sign_all (l r k : Nat) (ok : M.eligible l r)
+  (par : Eq.{1} (HMod.hMod.{0, 0, 0} k 2) (HMod.hMod.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} l r) 2)) :
+  LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} (M.sign l r) (M.bias l r k))
+'M.sign_all' depends on axioms: [propext, Quot.sound]
+M.words_nodup (n : Nat) : List.Nodup.{0} (M.words n)
+'M.words_nodup' depends on axioms: [propext, Quot.sound]
+M.literal_total (n : Nat) (g : Fin n → Bool) : Eq.{1} (M.uniformNumerator n g) (M.total n g)
+'M.literal_total' depends on axioms: [propext, Quot.sound]
+M.teacher_unique (n : Nat) (hn : LE.le.{0} 9 n) (ho : Eq.{1} (HMod.hMod.{0, 0, 0} n 2) 1) :
+  And (LT.lt.{0} 0 (M.count n fun w => ite.{1} (Eq.{1} (M.legal w) true) 1 0))
+    (∀ (g : Fin n → Bool),
+      And (LE.le.{0} (M.uniformNumerator n g) (M.uniformNumerator n (M.best n)))
+        (Iff (Eq.{1} (M.uniformNumerator n g) (M.uniformNumerator n (M.best n))) (Eq.{1} g (M.best n))))
+'M.teacher_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,48 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+lean -j 1 -t 0 -o Score.olean Score.lean
+'Coin.positive_finite_score' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Model.olean Model.lean
+'Coin.race_certificate' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o History.olean History.lean
+'Coin.full_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coin.win_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Machine0.olean Machine0.lean
+'Coin.M0_ok' does not depend on any axioms
+
+lean -j 1 -t 0 -o Machine1.olean Machine1.lean
+'Coin.M1_ok' does not depend on any axioms
+
+lean -j 1 -t 0 -o Machine2.olean Machine2.lean
+'Coin.M2_ok' does not depend on any axioms
+
+lean -j 1 -t 0 -o Machine3.olean Machine3.lean
+'Coin.M3_ok' does not depend on any axioms
+
+lean -j 1 -t 0 -o Machine4.olean Machine4.lean
+'Coin.M4_ok' does not depend on any axioms
+
+lean -j 1 -t 0 -o Win0.olean Win0.lean
+'Coin.win0' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Win1.olean Win1.lean
+'Coin.win1' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Win2.olean Win2.lean
+'Coin.win2' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Win3.olean Win3.lean
+'Coin.win3' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Win4.olean Win4.lean
+'Coin.win4' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Main.olean Main.lean
+'Coin.twice_first_win_plus_ties' depends on axioms: [propext, Quot.sound]
+'Coin.riis_five_at_most_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 AuditScopeFresh.lean
+Coin.riis_five_at_most_eleven : Coin.FiveAtMost 11
+'Coin.riis_five_at_most_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]

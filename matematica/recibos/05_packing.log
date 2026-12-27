@@ -1,0 +1,108 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+lean -j 1 -t 0 -o Graph.olean Graph.lean
+'Packing.Graph.twin_delete_walk_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.Graph.restore_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.Graph.packing_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Structure.olean Structure.lean
+'Packing.Graph.core_twin_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Quotient.olean Quotient.lean
+'Packing.Graph.quotient_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.Graph.reduced_degree_at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Marks.olean Marks.lean
+'Packing.Graph.marked_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.Graph.quotient_lift_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Certificate.olean Certificate.lean
+'FourPacking.each_return' depends on axioms: [propext]
+'FourPacking.returns_compose' depends on axioms: [propext]
+'FourPacking.left_caps' does not depend on any axioms
+'FourPacking.right_caps' does not depend on any axioms
+'FourPacking.short_caps' does not depend on any axioms
+
+lean -j 1 -t 0 -o Semantic.olean Semantic.lean
+'FourPacking.returns_pack_actual_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Cyclic.olean Cyclic.lean
+'FourPacking.returns_pack_actual_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Tiles.olean Tiles.lean
+'FourPacking.has_marked_word' depends on axioms: [propext, Quot.sound]
+'FourPacking.marked_square_cycles_four_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Sharp.olean Sharp.lean
+'FourPacking.six_is_subcubic' depends on axioms: [propext, Quot.sound]
+'FourPacking.six_is_zeroSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPacking.six_local_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPacking.six_requires_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPacking.sharp_square_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Coordinates.olean Coordinates.lean
+Coordinates.lean:137:12: warning: unused variable `hi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+lean -j 1 -t 0 -o MarkCycles.olean MarkCycles.lean
+MarkCycles.lean:112:38: warning: unused variable `hh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MarkCycles.lean:115:26: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MarkCycles.lean:120:32: warning: unused variable `hj'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'FourPacking.color_marked_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Caps.olean Caps.lean
+Caps.lean:9:15: warning: unused variable `N`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Caps.path_caps_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Restore.olean Restore.lean
+Restore.lean:213:6: warning: unused variable `k`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Packing.Graph.cap_degone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.Graph.cap_noadj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.Graph.cap_mark_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.Graph.restore_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Area.olean Area.lean
+
+lean -j 1 -t 0 -o Glue.olean Glue.lean
+'Packing.Graph.glue_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o LineFacts.olean LineFacts.lean
+LineFacts.lean:107:7: warning: unused variable `hi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+LineFacts.lean:107:23: warning: unused variable `hj`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+lean -j 1 -t 0 -o CycleArea.olean CycleArea.lean
+'Packing.Graph.cycle_local_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o PathArea.olean PathArea.lean
+'Packing.Graph.path_local_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Literal.olean Literal.lean
+'ElZeinMortada.packing_iff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Final.olean Final.lean
+'ElZeinMortada.packing_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElZeinMortada.packing_iff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElZeinMortada.conjecture_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElZeinMortada.optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 AuditScopeFresh.lean
+ElZeinMortada.packing_four {V : Type} (G : Packing.Graph.Simple V) (F : Packing.Graph.FiniteIndex V)
+  (d : Packing.Graph.Subcubic G) (s : Packing.Graph.ZeroSat G) (g : Packing.Graph.ShortAtBranches G) :
+  Exists.{1} fun c => Packing.Graph.Packing G c
+'ElZeinMortada.packing_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ElZeinMortada.conjecture_1 (N : Nat) (G : Packing.Graph.Simple (Fin N)) (d : Packing.Graph.Subcubic G)
+  (s : Packing.Graph.ZeroSat G) (g : Packing.Graph.ShortAtBranches G) : ElZeinMortada.FourColours G
+'ElZeinMortada.conjecture_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ElZeinMortada.optimality :
+  And (Packing.Graph.Subcubic FourPacking.six)
+    (And (Packing.Graph.ZeroSat FourPacking.six)
+      (And (Packing.Graph.ShortAtBranches FourPacking.six)
+        (And (ElZeinMortada.FourColours FourPacking.six)
+          (∀ (f : Fin 6 → Nat), Packing.Graph.Packing FourPacking.six f → Not (∀ (i : Fin 6), LE.le.{0} (f i) 3)))))
+'ElZeinMortada.optimality' depends on axioms: [propext, Classical.choice, Quot.sound]

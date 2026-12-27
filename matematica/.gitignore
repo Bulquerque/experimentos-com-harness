@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+.lake/
+nova_auditoria/

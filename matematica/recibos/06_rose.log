@@ -1,0 +1,439 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+lean -j 1 -t 0 -o Spectral.olean Spectral.lean
+Spectral.lean:8:46: warning: unused variable `hi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Spectral.lean:8:57: warning: unused variable `ht`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BiSpectral.repeated_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiSpectral.nondivisor_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiSpectral.determinant_from_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Cyclic.olean Cyclic.lean
+'BiSpectral.graph_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiSpectral.graph_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Sparsity.olean Sparsity.lean
+'SparseDet.four_mass_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.two_orbit_constraint' depends on axioms: [propext, Quot.sound]
+'SparseDet.two_mass_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o TwoSpokes.olean TwoSpokes.lean
+TwoSpokes.lean:61:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TwoSpokes.lean:76:6: warning: unused variable `F`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BiSpectral.cyclotomic_dvd_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiSpectral.three_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o OddSpokes.olean OddSpokes.lean
+'BiSpectral.odd_param_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Involution.olean Involution.lean
+Involution.lean:90:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'BiSpectral.vertical_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiSpectral.involution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiSpectral.same_double_eq_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o EvenSpokes.olean EvenSpokes.lean
+'BiSpectral.even_param_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiSpectral.all_prime_power_param_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Bicirculants.olean Bicirculants.lean
+Bicirculants.lean:147:31: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Bicirculants.lean:147:62: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Bicirculants.lean:147:99: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Bicirculants.lean:147:137: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Bicirculants.wreath_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bicirculants.wreath_tetravalent' depends on axioms: [propext, Quot.sound]
+'Bicirculants.wreath_self_reverse' depends on axioms: [propext, Quot.sound]
+'Bicirculants.wreath_implies_magic' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o LiteralTwo.olean LiteralTwo.lean
+LiteralTwo.lean:15:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.nmU':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+LiteralTwo.lean:27:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.nmV':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+LiteralTwo.lean:106:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.sign_left':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+LiteralTwo.lean:108:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.sign_right':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BiGraph.literal_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.pairMagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.two_spoke_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Structure.olean Structure.lean
+Structure.lean:33:82: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Structure.lean:33:118: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Structure.lean:35:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.step_dvd':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Structure.lean:36:153: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Structure.lean:36:161: warning: '(use 2; ring_nf; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Structure.lean:36:184: warning: '(use 0; ring_nf; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Structure.lean:36:161: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Structure.lean:36:184: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Structure.lean:36:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Structure.lean:42:11: warning: unused variable `p`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Structure.lean:60:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Structure.lean:62:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'BiGraph.two_spoke_wreath_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Presentation.olean Presentation.lean
+Presentation.lean:28:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.internal_one':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Presentation.lean:52:21: warning: unused variable `xz`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Presentation.lean:52:24: warning: unused variable `yz`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Presentation.lean:85:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.norm_two':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Presentation.lean:92:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.norm_three':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Presentation.lean:103:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.tab_two_eq':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Presentation.lean:106:80: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Presentation.lean:106:116: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Presentation.lean:106:152: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Presentation.lean:106:189: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'BiGraph.internal_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o OneInternal.olean OneInternal.lean
+OneInternal.lean:118:9: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BiSpectral.oneInternal_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiSpectral.oneInternal_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o LiteralOne.olean LiteralOne.lean
+LiteralOne.lean:25:43: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:25:79: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:26:49: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:26:91: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:27:50: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:27:93: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:25:43: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+LiteralOne.lean:26:49: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+LiteralOne.lean:27:50: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+LiteralOne.lean:41:43: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:41:79: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:42:49: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:42:91: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:43:50: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:43:58: warning: '(right; right; linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+LiteralOne.lean:41:79: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+LiteralOne.lean:42:91: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+LiteralOne.lean:43:58: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+'BiGraph.one_table_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o ThreeInternal.olean ThreeInternal.lean
+'BiSpectral.Three.no_three_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o LiteralThree.olean LiteralThree.lean
+LiteralThree.lean:19:18: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'BiGraph.triple_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Cases.olean Cases.lean
+'BiGraph.reduce_to_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o OddBipartite.olean OddBipartite.lean
+OddBipartite.lean:58:15: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+OddBipartite.lean:77:7: warning: unused variable `h₄`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Bicirculants.odd_bipartite_not_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o FourSpokesEven.olean FourSpokesEven.lean
+'BiSpectral.four_offset_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o FourLiteral.olean FourLiteral.lean
+FourLiteral.lean:8:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.norm_four':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FourLiteral.lean:17:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.nmFourU':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FourLiteral.lean:29:44: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:29:75: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:30:50: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:30:81: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:31:56: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:31:87: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:32:57: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:32:88: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:34:44: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:34:75: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:35:50: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:35:81: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:36:56: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:36:87: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:37:57: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:37:88: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:29:44: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:30:50: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:31:56: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:32:57: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:34:44: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:35:50: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:36:56: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:37:57: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:39:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.nmFourV':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FourLiteral.lean:51:44: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:51:52: warning: '(linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:52:50: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:52:58: warning: '(linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:53:56: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:53:64: warning: '(linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:54:57: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:54:65: warning: '(linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:56:44: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:56:52: warning: '(linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:57:50: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:57:58: warning: '(linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:58:56: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:58:64: warning: '(linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:59:57: warning: 'done' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:59:65: warning: '(linear_combination -h; done)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FourLiteral.lean:51:52: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:52:58: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:53:64: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:54:65: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:56:52: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:57:58: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:58:64: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:59:65: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FourLiteral.lean:120:83: warning: `iff_self_iff` has been deprecated, use `iff_self` instead
+FourLiteral.lean:120:83: warning: `iff_self_iff` has been deprecated, use `iff_self` instead
+FourLiteral.lean:120:83: warning: `iff_self_iff` has been deprecated, use `iff_self` instead
+FourLiteral.lean:120:83: warning: `iff_self_iff` has been deprecated, use `iff_self` instead
+'BiGraph.no_four_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.four_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.scale_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o ConnectedParity.olean ConnectedParity.lean
+'BiGraph.connected_odd_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.three_connected_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.four_connected_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o FourCombined.olean FourCombined.lean
+'BiGraph.four_even_from_base_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Rose.olean Rose.lean
+Rose.lean:31:96: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'BiGraph.rose_window_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.tab_classification_if_canonical_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o FourIso.olean FourIso.lean
+FourIso.lean:16:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.fourTo_val':
+  [NeZero (2 * h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (2 * h)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FourIso.lean:22:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.mod_half':
+  [NeZero (2 * h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (2 * h)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FourIso.lean:22:41: warning: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+FourIso.lean:33:7: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+FourIso.lean:39:79: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FourIso.lean:47:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FourIso.lean:71:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FourIso.lean:117:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.double_not_one':
+  [NeZero (2 * h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (2 * h)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FourIso.lean:146:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.ring_pair_symm':
+  [NeZero (2 * h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (2 * h)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BiGraph.four_to_wreath' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o OrbitPresentation.olean OrbitPresentation.lean
+OrbitPresentation.lean:61:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.Orbit.cross':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+OrbitPresentation.lean:77:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.Orbit.reset_preserves':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+OrbitPresentation.lean:116:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.Orbit.union_count':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+OrbitPresentation.lean:126:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.Orbit.exactFour':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+OrbitPresentation.lean:134:0: warning: automatically included section variable(s) unused in theorem 'BiGraph.Orbit.mem_layer':
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BiGraph.orbit_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Classification.olean Classification.lean
+'BiGraph.all_presentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.bicirculant_prime_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o OrdinaryOrbits.olean OrdinaryOrbits.lean
+'BiGraph.two_cycle_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o PaperOrbit.olean PaperOrbit.lean
+'BiGraph.ordinary_prime_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiGraph.ordinary_self_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 AuditScopeFresh.lean
+BiGraph.ordinary_prime_power_iff {X : Type} (g : Bicirculants.Adj X) {p e : Nat} (hp : Nat.Prime p)
+  (hn : LE.le.{0} 3 (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1))) (simple : Bicirculants.Simple g)
+  (conn : BiGraph.Connected g) (quartic : Bicirculants.Tetravalent g)
+  (orbits : BiGraph.TwoEqualOrbits g (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1))) :
+  Iff (Bicirculants.DistanceMagic (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1)) g)
+    (Nonempty.{1} (Bicirculants.Iso g (Bicirculants.W (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1)))))
+'BiGraph.ordinary_prime_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BiGraph.ordinary_self_reverse {X : Type} (g : Bicirculants.Adj X) {p e : Nat} (hp : Nat.Prime p)
+  (hn : LE.le.{0} 3 (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1))) (simple : Bicirculants.Simple g)
+  (conn : BiGraph.Connected g) (quartic : Bicirculants.Tetravalent g)
+  (orbits : BiGraph.TwoEqualOrbits g (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1)))
+  (magic : Bicirculants.DistanceMagic (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1)) g) :
+  Bicirculants.SelfReverse (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1)) g
+'BiGraph.ordinary_self_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+BiGraph.rose_window_parameters {p e : Nat} [NeZero.{0} (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1))]
+  (hp : Nat.Prime p) (hn : LE.le.{0} 3 (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1)))
+  (a r : ZMod (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1))) (ha : Ne.{1} a 0)
+  (hr : Ne.{1} (HAdd.hAdd.{0, 0, 0} r r) 0) :
+  Iff (Bicirculants.DistanceMagic (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} e 1)) (BiGraph.Two 1 r a))
+    (And (Or (Eq.{1} r 1) (Eq.{1} r (-1))) (Or (Eq.{1} a 2) (Eq.{1} a (-2))))
+'BiGraph.rose_window_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]

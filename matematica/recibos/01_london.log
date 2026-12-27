@@ -1,0 +1,32 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+lean -j 1 -t 0 -o Game.olean Game.lean
+
+lean -j 1 -t 0 -o Split.olean Split.lean
+'London.split_step' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Phase.olean Phase.lean
+'London.add_class' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Main.olean Main.lean
+'London.multipart_forcing' depends on axioms: [propext, Quot.sound]
+'London.conjecture_7_2' depends on axioms: [propext, Quot.sound]
+'London.conjecture_7_5' depends on axioms: [propext, Quot.sound]
+'London.milestone_five' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 AuditScopeFresh.lean
+London.conjecture_7_2 (k : Nat) (hk : LE.le.{0} 3 k) :
+  Exists.{1} fun N =>
+    Exists.{1} fun T =>
+      And (Not (London.Has (London.clique 3) (London.partite (Fin 2) (Fin N))))
+        (London.Can (fun {V} => London.Has (London.clique k)) T (London.partite (Fin 2) (Fin N)))
+'London.conjecture_7_2' depends on axioms: [propext, Quot.sound]
+London.conjecture_7_5 (k : Nat) (hk : LE.le.{0} 3 k) :
+  Exists.{1} fun N =>
+    Exists.{1} fun T =>
+      And (Not (London.Has (London.clique 3) (London.partite (Fin 2) (Fin N))))
+        (London.Can (fun {V} => London.TwoSupported k) T (London.partite (Fin 2) (Fin N)))
+'London.conjecture_7_5' depends on axioms: [propext, Quot.sound]
+London.milestone_five :
+  And (Not (London.Has (London.clique 3) (London.partite (Fin 2) (Fin 2048))))
+    (London.Can (fun {V} => London.Has (London.clique 5)) 11 (London.partite (Fin 2) (Fin 2048)))
+'London.milestone_five' depends on axioms: [propext, Quot.sound]

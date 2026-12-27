@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\title{The one-surplus true--false puzzle:\\a kernel-checked counting proof}
+\author{Private research note for independent review}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Choose uniformly a true--false key with no three consecutive equal answers and exactly one more true than false. For odd lengths at least nine, the unique score-maximizing guess is false in positions three and third from last, and true elsewhere. This note supplies a self-contained proof of the indicator-weight pattern in Miyadera's Table~1. A recurrence reduces the sign problem for arbitrary lengths to 57 cases of polynomial positivity. The entire argument is checked in Lean 4.12, without external numerical estimates.
+\end{abstract}
+
+\paragraph{Why not always guess true?}
+At length nine, the signed counts (number of keys with true minus number with false) are
+\[
+ 13,\ 5,\ -1,\ 3,\ 5,\ 3,\ -1,\ 5,\ 13 .
+\]
+Each entry is the change in the total score, summed over keys, when a false guess becomes true at that position. Thus the task for all lengths is to prove strict signs, not to predict individual keys. The guess may be any word.
+
+\paragraph{The transfer identity.}
+Write true as $+1$, false as $-1$, and record the most recent run by the state $\emptyset,+,++, -,--$. A continuation $v(s,d)$ accepts a state $s$ and the surplus $d$ still required. The one-step operator $T$ sums over each legal next bit $b=\pm1$, evaluates $v$ at the updated state and $d-b$, and forbids extending a double by the same sign. Its signed variant $S$ multiplies that summand by $b$. The free operator $U$ adds the two values at $d-1,d+1$ without changing the state. Let $W_k(d)$ count unconstrained walks of $k$ such bits with sum $d$, so $W_0(d)=[d=0]$, $W_{k+1}(d)=W_k(d-1)+W_k(d+1)$.
+
+At a marked answer, let $l,r$ denote the lengths on its left and right. Define
+\[
+ A(l,r,k)=(T^l S T^r W_k)(\emptyset,1).
+\]
+For $k=0$ this is precisely its signed count. Introducing fictitious free bits changes the intermediate quantities, not the game: it lets us keep a recurrence with only additions. Indeed, expanding the four possible nonempty run states gives $T^4=T^2+UT+I$ there. One more step gives the identity used on \emph{all five} states:
+\[
+ T^5=T^3+UT^2+T .
+\]
+The kernel checks the latter by directly expanding both sides. Both $S$ and $T$ commute with $U$. Consequently, for $l\ge5$,
+\begin{equation}
+ A(l,r,k)=A(l-2,r,k)+A(l-3,r,k+1)+A(l-4,r,k),\label{rec}
+\end{equation}
+and the same identity holds on the right.
+\newpage
+\paragraph{What signs suffice?}
+Let $\sigma=-1$ when $l=2$ or $r=2$, and $\sigma=+1$ otherwise. For $k\equiv l+r\bmod2$ we prove $\sigma A(l,r,k)>0$ whenever $l+r\ge8$ or $\max(l,r)\ge5$. If $l\ge9$, the three new left lengths in \eqref{rec} are at least five: all terms have the same target sign, and each still satisfies the enlarged domain and parity restriction. Induction on $l+r$ reduces the claim to $0\le l,r\le8$; the analogous argument applies for $r\ge9$. There are 57 relevant ordered pairs in this square. It remains to cover \emph{every} free length $k$ for each pair.
+
+\paragraph{A certificate for infinitely many free lengths.}
+Set $b=(l+r)\bmod2$, $k=2m+b$ and $w_j=W_k(b+2j)$. By symmetry and parity of $W_k$, expansion of the short core gives
+$\sigma A(l,r,k)=\sum_{j=0}^J c_j w_j$. The integer coefficients are computed symbolically by the very same transitions as the signed count (each terminal with remaining magnitude $b+2j$ contributes to slot $j$). The symmetric walk identity
+\[
+ (k+1+d)W_k(d+1)=(k+1-d)W_k(d-1)
+\]
+follows by induction on $k$ using the walk recurrence at $d-1$ and $d+1$. It gives
+\[
+ (m+b+j+1)w_{j+1}=(m-j)w_j,\qquad w_0>0.
+\]
+Nothing here divides by $w_j$; in particular a vanishing tail causes no exception.
+
+To clear denominators, initialize $N_{J+1}=0,D_{J+1}=1$. Work backwards as follows:
+\[
+ D_j=(m+b+j+1)D_{j+1},\qquad
+ N_j=c_jD_j+(m-j)N_{j+1}.
+\]
+Then $D_j\sum_{t=j}^J c_tw_t=N_j w_j$, by the walk identity, and every $D_j$ is positive for $m\ge0$. For all 57 cases the computed polynomial $N_0$ has nonnegative integer coefficients and positive constant coefficient. Lean checks these coefficient inequalities by kernel reduction over the finite $9\times9$ square, with irrelevant pairs skipped. For instance, the negative third position at length nine has $(l,r)=(2,6)$ and the signed coefficients $(1,1,-2)$. The numerator $7m^2+23m+6$ is positive even at $m=0$. This proves the induction base uniformly in $m$.
+
+\paragraph{Conclusion and trust boundary.}
+Putting $k=0$ gives the desired strict signs. Summing the coordinate gains proves both maximality and uniqueness. The formal statement counts actual agreements for every legal key and every guess; the common denominator of the uniform distribution is strictly positive. The Lean theorem \texttt{M.teacher\_unique} uses only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. No approximation, previous Fourier estimate, oracle, or external case table is used. The claim concerns the one-surplus indicator, \emph{not} the general weighted conjecture. The earlier analytic proof remains separate.
+\paragraph{Source.} R. Miyadera, \emph{A habit of a teacher: an exact formula for a weighted version and a computer-assisted proof of the original puzzle}, arXiv:2612.00079v1 (2026), \href{https://arxiv.org/html/2612.00079v1#S8}{Table 1, Section 8}. No claim of peer review or absolute priority is made.
+\end{document}

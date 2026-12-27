@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\title{A length-eleven pentagon of independent coin-pattern races}
+\author{Private research note for human review}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Five binary words, of respective lengths 11, 7, 9, 10 and 10, form a strict directed cycle at the rational bias $95359/250000$. The words have distinct border profiles. This attains the published lower bound eleven for the minimum possible longest word in a five-player cycle with unequal lengths permitted. A small Lean 4 development verifies the new upper bound, including comparison against the first occurrence in the full chronological toss histories. The exhaustive lower bound from the prior literature is not recertified here.
+\end{abstract}
+\section{The game and the witness}
+Each player receives a separate sequence of independent tosses, with the same probability $p$ of a one. For word $u$, let $T_u$ be the first time its final bit has been seen as part of an occurrence. Write
+$W(u,v)=\Pr(T_u<T_v)+\tfrac12\Pr(T_u=T_v)$.
+An arrow goes from $u$ to $v$ when $W(u,v)>1/2$. This is not a race to see one of two patterns on a single common stream.
+\par At $p=95359/250000=0.381436$, in chronological reading order, take
+\[
+\begin{array}{c|l|r|r}
+&\text{word}& |u| &\text{states versus successor}\\\hline
+ A & \mathtt{00000000100}&11&77\\
+ B & \mathtt{0111101}&7&63\\
+ C & \mathtt{010000101}&9&90\\
+ D & \mathtt{0000001100}&10&100\\
+ E & \mathtt{0100000001}&10&110
+\end{array}
+\]
+\noindent\textbf{Theorem.} $A\to B\to C\to D\to E\to A$. Therefore the smallest possible maximum word length for five players is eleven, using the lower bound of Riis \cite{Riis}. This is not the equal-length threshold, which is 28 for five distinct profiles. Every word is nonempty, and all five are different even at the level of profiles: a profile records the length and one-count of each prefix that is also a suffix, including the whole word. The two length-ten words differ already in whether length one is a border.
+\section{A proof by integer inequalities}
+Set $Q=250000^2$. The four ordered pairs of next bits have weights $154641^2$, $154641\cdot95359$, $95359\cdot154641$, $95359^2$, respectively, out of $Q$. Stop the race as soon as either word first occurs. Assign $+1$ for a strict win of the first player, $-1$ for a loss, and zero for a tie. If the race is unfinished at horizon $t$, pessimistically assign $-1$. Its expected signed payoff is $F_t$ and satisfies $1+F_t=2\Pr(\text{strict win by }t)+\Pr(\text{tie by }t)$. Consequently a positive finite-horizon payoff already guarantees the claimed strict arrow for the full game. For each nonempty word, eventual appearance has probability one: compare disjoint consecutive blocks of the word length, each of positive matching probability.
+\par A transient state is described compactly by each player's longest suffix matching a proper prefix of their target. For the actual certificate we check, for every bit and every possible retained history of length less than the target length, that the compressed transition agrees with the literal suffix check (including absorption). The formal development also proves the equivalence when the history retains every bit in chronological order. Updating only the most recent $|u|-1$ letters discards nothing needed for the next suffix test.
+\par Put $S=10^{12}$. Attach an integer $H(x)$ to each transient state and extend it by $+S,0,-S$ at win, tie and loss. Let $P$ denote the one-toss-pair transition operator, holding these terminal values fixed. Our finite certificates ensure
+\[
+ H(x)\le S,\qquad Q(PH)(x)\ge Q(H(x)+1)
+\]
+at every transient state. The five starting values are, in the displayed order, $3\,156\,402$, $8\,454\,657$, $3\,506\,430$, $20\,461\,788$, and $13\,415\,794$, all positive. Floating-point linear algebra is useful for proposing the tables, but plays no role in their validation.
+\par For completeness, define $J_0(x)=-S$ and $J_{t+1}(x)=\lfloor(PJ_t)(x)\rfloor$, with the same terminal boundary values. First, $J_t(x)\le S F_t(x)$ by positivity of the transition weights and downward rounding. Second, for $0\le t\le 2S$ one has $J_t(x)\ge H(x)+t-2S$. This is true initially since $H\le S$. At each step use the inductive bound on transient successors and the identical prescribed payoffs at terminal successors. The slack of at least one unit gives the next integer lower bound even after rounding. At $t=2S$ the two inequalities imply $S F_t(x)\ge H(x)$. This horizon is a proof device: no simulation through two trillion tosses takes place. The initial $H$ is positive on each of the five edges, which proves the theorem.
+\section{Independent check and formal scope}
+An independent implementation used fraction-free Bareiss elimination with exact integers, solving the signed absorbing-chain equations on $77+63+90+100+110=440$ transient states. The exact starting scores $F=2W-1$ obey $d/10^{13}\le F<(d+1)/10^{13}$, with the following integers:
+\[
+d=(31570717,\;84553264,\;35070994,\;204624572,\;134164638).
+\]
+These margins are small but strictly separated from zero. They are a cross-check, not a floating-point premise and not the numerical quantities required in the Lean proof.
+\par The Lean theorem \texttt{Coin.riis\_five\_at\_most\_eleven} proves the five words, five profiles and all five strict comparisons by bounding first-win and half-tie counts under the literal fair-credit rule at a finite horizon. Full histories, unequal word lengths and the independently sampled bit pair are encoded directly. Lean 4.12.0 checks it using only its standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; there are no proof holes or native-decision shortcuts in the package. There is no claim to have rerun Riis's lower-bound census in Lean, nor to have solved the different equal-length problem. This private AI-assisted draft has not been peer reviewed; dated publication priority requires a separate check.
+\begin{thebibliography}{9}
+\bibitem{Riis} S. Riis, \emph{Which coins admit cyclic races?}, arXiv:2612.33153, 20 December 2026, sections 1--2. \url{https://arxiv.org/abs/2612.33153}. Technical companion and computational materials: \url{https://doi.org/10.5281/zenodo.25448693}.
+\end{thebibliography}
+\end{document}

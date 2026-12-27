@@ -1,0 +1,18 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+lean -j 1 -t 0 -o Wagner.olean Wagner.lean
+'Wagner.negative_answer' depends on axioms: [propext, Quot.sound]
+'Wagner.not_pack' depends on axioms: [propext, Quot.sound]
+'Wagner.degrees' depends on axioms: [propext]
+'Wagner.no_triangles' depends on axioms: [propext]
+
+lean -j 1 -t 0 AuditScopeFresh.lean
+Wagner.negative_answer :
+  Not
+    (∀ (n : Nat) (a : Fin n → Fin n → Prop),
+      Wagner.Simple a →
+        Wagner.Subcubic a →
+          (∀ (x : Fin n), Wagner.DegreeThree a x → Or (Wagner.Triangle a x) (Wagner.Square a x)) →
+            Exists.{1} fun c => Wagner.Pack a c)
+'Wagner.negative_answer' depends on axioms: [propext, Quot.sound]
+Wagner.not_pack : Not (Exists.{1} fun c => Wagner.Pack Wagner.Adj c)
+'Wagner.not_pack' depends on axioms: [propext, Quot.sound]

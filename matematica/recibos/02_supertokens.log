@@ -1,0 +1,63 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+lean -j 1 -t 0 -o Core.olean Core.lean
+
+lean -j 1 -t 0 -o Witness.olean Witness.lean
+'Supertokens.witness_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Serial.olean Serial.lean
+'Supertokens.serialRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Prepare.olean Prepare.lean
+'Supertokens.all_preps' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Far.olean Far.lean
+Far.lean:16:11: warning: unused variable `w`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Supertokens.route_Lplus6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Supertokens.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Supertokens.far_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Antipodes.olean Antipodes.lean
+Antipodes.lean:15:5: warning: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Antipodes.lean:27:32: warning: unused variable `hm`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+lean -j 1 -t 0 -o Double.olean Double.lean
+'Supertokens.any_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o MainResult.olean MainResult.lean
+'Supertokens.diameter_odd_ge5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Triangle.olean Triangle.lean
+'Supertokens.Triangle.upper' depends on axioms: [propext, Quot.sound]
+
+lean -j 1 -t 0 -o Theorem.olean Theorem.lean
+'Supertokens.triangle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Supertokens.diameter_odd_four_capacity_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Supertokens.good_iff_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Supertokens.step_iff_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Supertokens.paper_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 -o Diameter.olean Diameter.lean
+'Supertokens.diameter_bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j 1 -t 0 AuditScopeFresh.lean
+Supertokens.diameter_bound_iff (m d : Nat) (hm : LE.le.{0} 1 m) :
+  Iff (Supertokens.IsGlobalBound m d) (LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 m) 1) d)
+'Supertokens.diameter_bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Supertokens.paper_diameter (m : Nat) (hm : LE.le.{0} 1 m) :
+  And
+    (∀ (x y : Supertokens.State),
+      Supertokens.Legal m x →
+        Supertokens.Legal m y →
+          Exists.{1} fun k =>
+            And (Supertokens.PaperWalk m k x y) (LE.le.{0} k (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 m) 1)))
+    (Exists.{1} fun x =>
+      Exists.{1} fun y =>
+        And (Supertokens.Legal m x)
+          (And (Supertokens.Legal m y)
+            (And (Supertokens.PaperWalk m (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 m) 1) x y)
+              (∀ (k : Nat),
+                Supertokens.PaperWalk m k x y → LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 m) 1) k))))
+'Supertokens.paper_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]

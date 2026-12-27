@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-27",
+  "scope": "Fresh clean rebuild before repository publication; all seven certificate scopes only.",
+  "original_source_hashes_match": true,
+  "axiom_sets_match": true,
+  "original_manifest_verified": 141,
+  "local_links_checked": 67,
+  "cases": {
+    "01_london": {
+      "estado": "exit0",
+      "estado_de_escopo": "Integral",
+      "lean": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+      "axiomas": {
+        "London.conjecture_7_2": [
+          "propext",
+          "Quot.sound"
+        ],
+        "London.conjecture_7_5": [
+          "propext",
+          "Quot.sound"
+        ],
+        "London.milestone_five": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "tempo_s": 3.847,
+      "assinatura": {
+        "Game.lean": "f7c1141312c6147c9cdaf6561a3a6a0b8dd99e736d3719e358ac7f8d2a9f2314",
+        "Main.lean": "465a8465059494f20b823fa79201a4e0f1755436a24d14c25f5ecbc671e3a006",
+        "Phase.lean": "4390bf79041a7c2eefbeb565a0e0b874d544c23d39c6e6998e80ab443c6cf73c",
+        "Split.lean": "80e1e27a634a19ad66fd59103075d84e332928871875f6966abf24f04c864545"
+      }
+    },
+    "02_supertokens": {
+      "estado": "exit0",
+      "estado_de_escopo": "Integral no recorte",
+      "lean": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+      "axiomas": {
+        "Supertokens.diameter_bound_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Supertokens.paper_diameter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "tempo_s": 59.148,
+      "assinatura": {
+        "Antipodes.lean": "e180065d71db29294cd98971ef59ced3961f78637b38053eccfe24b6e5173e11",
+        "Core.lean": "8b49851c8c31f9e9f715398178d5a2cba7b60aa5d99e62784aa32ae5ec74072d",
+        "Diameter.lean": "36a242c34b36caa9696ceb4d5a520ba3f62496fa25cd69ab7f82f5207e6f6409",
+        "Double.lean": "6499f8849e425027e8c6817468dc51c3180fd762f927ace5251100e12dbd40b8",
+        "Far.lean": "2391c4f52971025c67e3adbd698eebad2564ebeb5bff3012c594b457fe39adf5",
+        "MainResult.lean": "64d9c69da874205247c8407a05e6345af8d8204edf1f4787b60fddaac8667ea4",
+        "Prepare.lean": "3e417b9364e48b9aef8c185c701bdf42158c81d504bbc28eed4ea6c65205ebf2",
+        "Serial.lean": "9e9eb11263488116f340395f5c247fb2125e478fa64d412585b4abd86ef2b195",
+        "Theorem.lean": "9688049b01f029b1f1cb0393ca0ed9396f28624d24865ea966024decd9291880",
+        "Triangle.lean": "d3da1126dfd82e5182a4b4dc9d9af7f79dd16b9f84638686cf71a816ce3ce2ee",
+        "Witness.lean": "a86bd16b9dfc4c85fa25c479c56b655363d7c30613bfa66970208c009abec0f2"
+      }
+    },
+    "03_riis": {
+      "estado": "exit0",
+      "estado_de_escopo": "Integral na nova contribuição",
+      "lean": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+      "axiomas": {
+        "Coin.riis_five_at_most_eleven": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "tempo_s": 61.011,
+      "assinatura": {
+        "History.lean": "e67829dcd9d40da6f8679cc2c671a1a3c6072711133bfa3616070bdf6aa2c41f",
+        "Machine0.lean": "4c4e2462680603e7359b03529d28ebabdb0657daa6be73b526d93e21a4128e15",
+        "Machine1.lean": "0d6abae1f70593f2693aa00e4bb428bb5beeeeddc107affd86d232f0a77a47fe",
+        "Machine2.lean": "3b3fe0cefcfb6d24caac792a0f47726d9664456c3a818c527f22d718d7ef2be7",
+        "Machine3.lean": "ce8db3cbd882588a52a5bf4abcee0da0d973402cff85a4563f012251f323363b",
+        "Machine4.lean": "d5a7c6ac13d791d92145a09e94974f3a6d048c3360d461c13aea06e131d44e65",
+        "Main.lean": "ab32c78bd631a9d3cfa2ca0fed5b66d3b18ab34d91a48f7d16023b41947033f3",
+        "Model.lean": "d60a0da517e32a9a5ac01c33daf904a38ba5686f26f61a7fcaf2e8c27249b451",
+        "Score.lean": "0eaae717a466838ec56c24fb0ef0e4c08d038528e3086bcece0e9c476d238285",
+        "Win0.lean": "7dbb9bec6b589e97e08147d0ca0ea3be048f8c6cb0e09cc694751e1bcc4ff7de",
+        "Win1.lean": "2b8262fc75d3812bb42a2c74b4933a827e9929a34bc334418dc1984b94633e75",
+        "Win2.lean": "366df8c5c5d7bea966257b260d6e318ff6b2dca4239d26094f092f13eacd7e23",
+        "Win3.lean": "63386eb1c8ca35edf3c89faf9cb9799098fbe3d98c90badb087e52cd51559428",
+        "Win4.lean": "81889fda032fa8a433403f6e43821dbfbb386a0a46e8bd209033ba58f4e8e380"
+      }
+    },
+    "04_wagner": {
+      "estado": "exit0",
+      "estado_de_escopo": "Integral na refutação",
+      "lean": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+      "axiomas": {
+        "Wagner.negative_answer": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Wagner.not_pack": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "tempo_s": 32.421,
+      "assinatura": {
+        "Wagner.lean": "e648324d2a43716f030849683963bee2422b4ba42e1b5108310b0680427af6ba"
+      }
+    },
+    "05_packing": {
+      "estado": "exit0",
+      "estado_de_escopo": "Integral",
+      "lean": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+      "axiomas": {
+        "ElZeinMortada.packing_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ElZeinMortada.conjecture_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ElZeinMortada.optimality": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "tempo_s": 25.85,
+      "assinatura": {
+        "Area.lean": "c55db4afc8190341db02bd2035c5714bd567b799c76f51ccc5440fef725a8fb2",
+        "Caps.lean": "9982e174a19a51bd832f762f700e96f50d54aa6edeac17a57493f8a0026ca296",
+        "Certificate.lean": "68434ab3011aac61a3670795fb946143b6b9e12768a0b45d5697ea61c5b2049a",
+        "Coordinates.lean": "39dc1e534f742e08894b67923556a87cbce6deaf9b08d666dd16c3414c1b8ceb",
+        "CycleArea.lean": "efd035d21d353899d07a62cdc1ea3a4936e21d76e06e2d9064957a1e0e461f78",
+        "Cyclic.lean": "77f1fb7ad2a4b10101bf8070d1932e358616e3363c3bfd9cfb4fe2133148dcd2",
+        "Final.lean": "c4c3bc59e35e3c9921a2599fb53a2affe2222930111c6664e00c79b7da682288",
+        "Glue.lean": "e8278bb24fc8137e681208cab9e0fe0da24548b9865e2babf52287a65d738649",
+        "Graph.lean": "4028578e8e41acc51d163d7725623452040732ee191f9ba9cc0e47ec51ecb8a5",
+        "LineFacts.lean": "cb4d0916102053e07904c30a868c3b2e9e48449045d4f844dedee0b06935ceb1",
+        "Literal.lean": "aa9716348adb33fc8acaaae5fb680f3f8d09c9cb1827879ff57758bb7aecdab7",
+        "MarkCycles.lean": "ef41afa05b3a7d53db3c0c5c7bcd90d04c25e71ee6c7a8cadd086f4a5299eee5",
+        "Marks.lean": "1b1d66432997a137e3b446a3b905e29eb84f2a89b0749b9d95e70ac2bd760de4",
+        "PathArea.lean": "16c9b814a271711d31bf1a85bec8baa3744bb579106a247fd19c1d2ac7f58353",
+        "Quotient.lean": "845984beaafc9782d253c0779131f9c72803ce5457143d4202ac38bd70afb2f4",
+        "Restore.lean": "cdf766fe1e968221cefbfa735210ec6af53ebcf52faa244319fec0aaccb8fab1",
+        "Semantic.lean": "664c73b63c775fadfa60ba2d60f9b2ae103b8ac3ca34c09d1940e057760d9371",
+        "Sharp.lean": "0cfaf52935b81f9801884ba5517d0ce70e088dd68950da1d250fd4910372471e",
+        "Structure.lean": "acb09e844e0b95d92334efdd0e3afddb7bec64508e84600512a13fc4748ed9bb",
+        "Tiles.lean": "c2b9c7ca2b39c4ad6edcce9ea3dcfcf91989f31a65801b183d61ff35f56c91e7"
+      }
+    },
+    "07_miyadera": {
+      "estado": "exit0",
+      "estado_de_escopo": "Integral no recorte",
+      "lean": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+      "axiomas": {
+        "M.sign_all": [
+          "propext",
+          "Quot.sound"
+        ],
+        "M.words_nodup": [
+          "propext",
+          "Quot.sound"
+        ],
+        "M.literal_total": [
+          "propext",
+          "Quot.sound"
+        ],
+        "M.teacher_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "tempo_s": 45.071,
+      "assinatura": {
+        "Certificate.lean": "7cbd02f4b3efa64285af07e471055a58c5f3514ec7839846f19d45db1250cabb",
+        "Main.lean": "3f2fd17b1c8aeaeb420f31d0889233359f37739a7404c139b435b7a4ad4f907c",
+        "Profile.lean": "4e75c0379c01a72c715ee09a86c8701c08842623f641a2d6b0fa41a687b64b09",
+        "Semantics.lean": "807cfa9449b98b976afcd8c5a3b1d555324eecb67d20a96b1ab95c84c0b775f6",
+        "Sign.lean": "d3a94a3f32a810294900c31685ae6585d3f5730dce398c1cad0c5be1de396877",
+        "Teacher.lean": "c440972691f079fc43407ae46c057c811be46e2fc80a651c0a91458a02fe4217",
+        "TeacherFinal.lean": "bd834f81a2bcbb4099b530bb672c92fbb12a9ee6be933a70f2498cf7386c7a3d",
+        "Transfer.lean": "73f34da587f2f4de325a6c6a30a10f1059c16346c3672fa257399148c18dbb46",
+        "Walk.lean": "c0701d838caacd187a4cd4ffe6fb1e81e22e905785cd098323b01b83d301f216"
+      }
+    },
+    "06_rose": {
+      "estado": "exit0",
+      "estado_de_escopo": "Integral no recorte",
+      "lean": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+      "axiomas": {
+        "BiGraph.ordinary_prime_power_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BiGraph.ordinary_self_reverse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BiGraph.rose_window_parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "tempo_s": 140.98,
+      "assinatura": {
+        "Bicirculants.lean": "c522705b255a2a5310e0bc3700dddb7f3142f4d341f2cbd7d138ba2a385fb3d4",
+        "Cases.lean": "0646a8a9579bfed8dedc8a2ec9f85aaba4c1f7104d7fcbba884013a972400aeb",
+        "Classification.lean": "e3cf86d79408818be73e255d97f5733486e77e271e804d82c1bda6bbd5b9af91",
+        "ConnectedParity.lean": "1807ece7f65c237aaf4d596d12423c6a6be8d5e9bd47b0b27c591470caab8218",
+        "Cyclic.lean": "5987551580c5625fdd5da326641b2ca3ffc0bca0772c529e620c68ba8764efcd",
+        "EvenSpokes.lean": "5b76d62a44700c75452450af0261da2d83ab41c834b75b920e18f9a41a1119f9",
+        "FourCombined.lean": "fe86ac82a01e8a4654db2c1ae5998140696bf51fb83d8d1f92e5f83ac5649efd",
+        "FourIso.lean": "95b3977852ad6e2f5466c41b315d72b37fb10f375a94dc45dc915d7f93ebf511",
+        "FourLiteral.lean": "3b152764e638e4b8db92ea3ea3e9bd32019658bb0f786a4ecf37a421f1b118d4",
+        "FourSpokesEven.lean": "589974980333571a24448c67aafc3ea10cefa6e96604982990e755dc188f33ca",
+        "Involution.lean": "ae53d3f89ebce717dd0ee4250a43e015545506cfa8b11bfc427d3d3ddc531d36",
+        "LiteralOne.lean": "a914f01b3066ecc3c4e5b4d74e2023f08027f18d380a4f9d16c1a3f99933410a",
+        "LiteralThree.lean": "3042597be4d94b85ba20f2e2f0b685465bd3537a17e9cb253d2ed444d28e54c4",
+        "LiteralTwo.lean": "dbb86d377e490bc4c7bf74b046e3df7cef0fc97cf11c23c146884278ec9469d0",
+        "OddBipartite.lean": "3df65444911f7ab3352fbdbecdf43042d0a26e33a44ed1429568a727d10243c6",
+        "OddSpokes.lean": "1edb09830c8916cabcd1091a9ba62ffc4f066c32782204fe96971a0791913088",
+        "OneInternal.lean": "d95975ad64e5f6d3a08551884938aae2aa2ae1ec9c31e08b7b0ce7fb899fedb3",
+        "OrbitPresentation.lean": "ea473111447935c80ff9af49918804dacfe8486aa39145ee877a66fcac9d5dd5",
+        "OrdinaryOrbits.lean": "52828cef25a1ccb3437a01119ab65a63f864f9b75d8beb02a2715059b5ad8ba2",
+        "PaperOrbit.lean": "2a63ddeb052d9696118e331a66994786bf55b9a267b08ffc12a2573f560ee85a",
+        "Presentation.lean": "4a24d9586aff833b97698cefb8ba0791d8614ffda023cefe7a019517f899301a",
+        "Rose.lean": "c37e9bb0e678863ac6e1e9b3c0f0533b8888a4f3bff820835d93c9b4ea11618b",
+        "Sparsity.lean": "5487720da24a8b289f3ecf0f7533a0aa7c3388efad8183815fe2c04098c8ba7a",
+        "Spectral.lean": "e9c1bb0f027592199a90dfce5b8b1692cad43fd2219fb1b9656e6196bc8377fd",
+        "Structure.lean": "7a9149f74a3fd1f8922757298df2cb50fe33a1828c7ea8b3a394d999cc3ab0ee",
+        "ThreeInternal.lean": "f6fecf0d409046667b7c0edcc23556eacd770e7b79e2c92a5149126bdf4a7b68",
+        "TwoSpokes.lean": "17d433c52c934825f23744600590f6322474083d0adb319c2d871dbb39f8a199"
+      }
+    }
+  }
+}

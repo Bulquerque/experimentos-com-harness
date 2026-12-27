@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,microtype,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\w}[1]{\texttt{#1}}
+\title{Four packing colors suffice for 0-saturated subcubic graphs of local girth at most four}
+\author{Research note for independent review}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a constructive affirmative answer to Conjecture 1 of El Zein and Mortada \cite{EM}. Collapse opposite degree-two twins of suitable squares. The resulting component has a path or cycle as its spine. A word with four colors can be made to place color one at every collapsed site, because one boundary state admits returns of lengths four through seven. A small table handles triangular ends. The uniform bound is sharp, and the universal statement is machine-checked in Lean 4. This private draft has not been peer reviewed.
+\end{abstract}
+
+\section{Problem and result}
+A packing coloring uses different spacing rules for different colors. Color 1 may be repeated only at distance at least two, color 2 at distance at least three, and so on. A graph is \emph{subcubic} when its largest degree is at most three. It is \emph{0-saturated} when no two degree-three vertices are adjacent. The local girth of a vertex is the length of its shortest cycle, or infinity if there is none. Here only the degree-three vertices must lie on short cycles.
+
+\begin{theorem}
+Let $G$ be a finite simple graph of maximum degree at most three. Suppose its degree-three vertices are independent and each of them belongs to a triangle or a square. Then there is a coloring $f:V(G)\to\{1,2,3,4\}$ such that any two distinct vertices of color $i$ are at distance strictly greater than $i$. Four colors are sometimes necessary.
+\end{theorem}
+The two hypotheses are precisely 0-saturation and $g_3(G)\leq4$ in \cite{EM}, using the maximum of the individual local girths over degree-three vertices. No exception for components of maximum degree two is needed. Theorem 1 of \cite{EM} gives the earlier six-color bound; we address only their Conjecture 1, not their other conjectures.
+\section{A one-dimensional representation}
+Work componentwise. Call a vertex of a short cycle a \emph{port} if it has a third incident edge. The ports form an independent set, so a triangle has at most one port and a square at most two, necessarily opposite if there are two. A short cycle with no port is an entire component.
+\begin{lemma}
+Apart from the isolated component $K_{2,3}$, distinct cycles of length at most four are vertex-disjoint.
+\end{lemma}
+\begin{proof}
+Two cycles meeting at a vertex share an incident edge, since its degree is at most three. Trace a maximal common path containing that edge. If the cycles are distinct it terminates at two distinct vertices at which they diverge; those endpoints have degree three. They cannot be adjacent. On each cycle the common path and the complementary arc must therefore both have length at least two. Each cycle has length at most four, hence both arcs have length exactly two. The different complementary arcs have distinct interior vertices. Thus the union is $K_{2,3}$, whose two degree-three vertices exhaust their incidences; each of the other three vertices is adjacent to a degree-three vertex and cannot itself have degree three. The union is a component.
+\end{proof}
+The exceptional component takes color 1 on its side of size three and distinct colors 2 and 3 on its side of size two. A triangle with no port takes the colors 1,2,3.
+For each remaining square with one or two ports choose a port $a$ and let $b$ be the opposite vertex. The other two vertices are nonadjacent degree-two twins with common neighborhood $\{a,b\}$. Delete one twin and \emph{mark} the other. For each nonisolated triangle delete the two non-port vertices and remember their port as a \emph{cap}. The original triangle is recovered by adding at the cap two vertices adjacent to it and to each other.
+The resulting graph is connected: deleting a twin leaves the other as a substitute, and a terminal triangle attaches at a single port. Every former degree-three vertex has lost an incident edge (two for a cap), so the remaining graph is a path or a cycle. Call it the spine. A one-port square yields an uncapped path end at $b$; a two-port square yields an internal mark. An ordinary leaf is another possible uncapped end.
+\par Distinct consecutive marks are separated by at least four edges of spine: travel one edge to the exiting square port, at least two along the connector between distinct degree-three ports, and one from the entrance port to the next mark. The same bound holds on the unique return gap of a once-marked cycle: its two ports are opposite vertices and hence distinct and nonadjacent. Any real cap and its nearest mark on the path are at distance at least three by the same argument. If no mark separates two real caps, their ports are distinct and not adjacent, so the distance is at least two. These bounds concern consecutive sites along the spine, not some distance through a deleted part.
+\par Marked positions will all receive color 1. To lift back from the capped spine, give each deleted twin the same color as its surviving twin. The two twins have distance two. For every other distinct pair of projected vertices, projecting a new walk replaces a twin by its equal-neighborhood counterpart and gives a walk of the same length; no forbidden shorter distance is created. The projection argument works for all deleted twins at once.
+\section{Four return words}
+On a path of indices, appending color $c$ is legal exactly when $c$ does not occur among the preceding $c$ entries (or among all preceding entries if fewer exist). Thus four past entries suffice. Use the boundary word $B=\w{2131}$. The following words may each be appended to $B$ by legal steps and in every case the last four entries are $B$ again:
+\[
+\begin{array}{c|cccc}
+\text{length}&4&5&6&7\\ \hline
+\text{word}&\w{2131}&\w{42131}&\w{412131}&\w{2142131}
+\end{array}
+\]
+This is checked by the preceding-entry test, without search. For example, appending \w{42131} makes \w{213142131}; the repeated 2s have separation 5, the repeated 3s separation 5, and the 1s are not consecutive. Every $g\ge4$ is a sum of lengths in $\{4,5,6,7\}$: choose its unique residue representative in $\{4,5,6,7\}$ and fill with fours. Consequently a gap of length $g$ can join two copies of the same boundary state, with the final site colored 1.
+\par On a cycle use this construction on each successive gap, ending each at a marked site. Cycling the resulting words forever gives a legal bi-infinite sequence: all joins return to $B$. A forbidden short arc on the finite cycle would occur in the periodic sequence. With no marks, a cycle of length at least four uses one fictitious mark; the triangle was already handled.
+\section{Path ends}
+An uncapped end may be prolonged by at least six new edges and a terminal triangle attached at the new endpoint. This is only a coloring device: the original graph is a subgraph, and restriction does not decrease any distance between its vertices. We may thus treat a path with two caps, including paths initially carrying zero or one. Isolated ordinary vertices are trivial.
+\par If the path has a mark, let $\ell$ denote the distance from a cap to the nearest mark. For the left end the table gives the colors on the two extra vertices of its triangle followed by the spine word from cap port through mark; for the right end it gives the spine word from mark through cap port followed by its two extra colors. Both spine words include both endpoints.
+\[
+\begin{array}{c|cc|cc}
+&\multicolumn{2}{c|}{\text{left}}&\multicolumn{2}{c}{\text{right}}\\
+\ell &\text{extras}&\text{port to mark}&\text{mark to port}&\text{extras}\\\hline
+3&14&\w{2131}&\w{1213}&12\\
+4&34&\w{12131}&\w{12131}&24\\
+5&23&\w{142131}&\w{121312}&14\\
+6&24&\w{1312131}&\w{1213121}&34
+\end{array}
+\]
+Each left word ends in $B$. Each right word is joined to $B$ by identifying its first, not appending an extra, 1. To check a cap with additional colors $a,b$, verify $a\ne b$ and that a spine entry at distance $j$ from its port with color $c\in\{a,b\}$ satisfies $j+1>c$. For right caps include the preceding three entries of $B$. For left caps entries beyond the mark are already at distance at least $3+2=5$ from the extra vertices. Thus everything around each join is checked, even with a single mark. For $\ell>6$ insert copies of the length-four return at the mark end (for the left end append after the tabulated prefix; for the right end insert before the tabulated suffix). Write $\ell=4q+r$, $3\le r\le6$, $q\ge0$. All intermediate gaps use return words as above.
+\par If there are no marks and the distance between cap ports is at least six, insert a fictitious mark at distance three from the left cap and use the same construction. The remaining possibilities have colors displayed as left extras / spine / right extras:
+\[
+\begin{array}{c|cccc}
+\text{port distance}&2&3&4&5\\\hline
+&23/\w{141}/23&34/\w{1213}/24&34/\w{12131}/24&34/\w{121312}/14 .
+\end{array}
+\]
+Here extras on opposite caps are at distance equal to the port distance plus two. Direct application of the same distance test verifies all four columns. This proves the upper bound.
+\par For sharpness take a five-cycle and give one vertex a nonadjacent twin with exactly the same two neighbors. Its two cubic vertices are not adjacent and lie on a square. Its five-cycle already requires four packing colors: its diameter is two and its independence number is two, so colors 1,2,3 cover at most $2+1+1=4$ of its five vertices. This also proves sharpness while requiring the presence of a degree-three vertex.\hfill\qedsymbol
+\paragraph{Formal verification.} In the companion source, \texttt{ElZeinMortada.conjecture\_1} ranges over every finite vertex count and all simple undirected graphs on those vertices. The hypotheses state exactly the degree bound, independence of degree-three vertices, and existence of a triangle or square through every such vertex. The conclusion assigns four labeled colors and rules out every walk of length at most the common color threshold between two distinct vertices. The proof derives the degree-two quotient, chooses maximal simple paths, handles closing edges and optional triangle caps, restores all fibers, and glues colorings over disconnected components. It assumes no path, cycle, or decomposition data. The six-vertex witness that four colors are necessary is also certified (\texttt{optimality}). A clean Lean 4.12.0 build uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; no Mathlib or unproved placeholder is required. This certifies the finite universal statement rather than only its local word lemmas. Results for 1-saturated graphs with local girth three \cite{McB} concern other sequences. This AI-assisted draft is not peer reviewed; certification does not establish priority.
+\begin{thebibliography}{9}
+\bibitem{EM} A. El Zein and M. Mortada, \emph{Impact of local girth on the $S$-packing coloring of $k$-saturated subcubic graphs}, arXiv:2603.25113 (2026), Theorem 1 and Conjecture 1. \href{https://arxiv.org/html/2603.25113v1\#S5}{Original preprint, Section 5}.
+\bibitem{McB} D. McBrearty, \emph{Machine-Verified Packing Colorings of 1-Saturated Subcubic Graphs with Local Girth Three}, 2026. \href{https://doi.org/10.6084/m9.figshare.35494615.v1}{Related preprint and files}.
+\end{thebibliography}
+\end{document}
