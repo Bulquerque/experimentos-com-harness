@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\FF}{\mathsf F}
+\title{The one-surplus true--false puzzle\\\large An exact recurrence and a Lean-verified proof}
+\author{AI-assisted research note for independent review}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose a true--false key uniformly among words with no three equal consecutive entries and exactly one more true than false. For every odd length $n\ge9$, the unique guess with the greatest expected number of correct answers is false at positions $3$ and $n-2$ and true everywhere else. We prove the fixed indicator-weight case of the pattern in Miyadera's Table~1 by a recurrence with positive coefficients and a finite integer-polynomial certificate. The universal result, including uniqueness and positivity of the normalizing count, is checked in Lean 4.12.0.
+\end{abstract}
+
+\section{The puzzle}
+Let $K_n$ consist of words $q\in\{-1,1\}^n$ with no three consecutive equal signs and sum $1$. A guess may be any sign word; it need not obey those constraints. Write
+\[
+ D_i=\sum_{q\in K_n}q_i .
+\]
+Changing the $i$th guess from false to true changes the expected score by $D_i/|K_n|$. Thus a strict sign for every $D_i$ determines a unique optimal guess coordinate by coordinate.
+
+\begin{theorem}
+For odd $n\ge9$, $|K_n|>0$ and $D_i<0$ precisely for $i=3,n-2$; all other $D_i>0$. Consequently the optimal guess is unique.
+\end{theorem}
+
+For instance, at $n=9$ the 45 possible keys have signed marginal vector
+\[
+ (\,13,\,5,\,-1,\,3,\,5,\,3,\,-1,\,5,\,13\,).
+\]
+Changing the two negative positions from true to false improves the expected score by $2/45$. The theorem concerns only the weight $w(d)=\mathbf1_{d=1}$ in Miyadera~\cite{miyadera}, not arbitrary surplus weights.
+
+\section{A recurrence retaining the marked position}
+Use five states: $e$ (empty prefix), $t,tt,f,ff$ (last sign and its run length). A state function $v(s,d)$ records a weighted continuation with remaining surplus $d$. Let $A$ append one permitted sign and adjust the remaining surplus by subtracting that sign. Let $B$ do the same but multiply the contribution by that sign. Their actions are determined by the table; an absent term is zero.
+\[
+\begin{array}{c|cc}
+s & \text{true term} & \text{false term}\\\hline
+e&v(t,d-1)&v(f,d+1)\\
+t&v(tt,d-1)&v(f,d+1)\\
+tt&0&v(f,d+1)\\
+f&v(t,d-1)&v(ff,d+1)\\
+ff&v(t,d-1)&0
+\end{array}
+\]
+For $A$ add these terms, for $B$ subtract the false term from the true term. Write $Uv(s,d)=v(s,d-1)+v(s,d+1)$. Translation in $d$ commutes with $A$ and $B$. Let
+\[
+ W_0(d)=\mathbf1_{d=0},\qquad W_{k+1}(d)=W_k(d-1)+W_k(d+1).
+\]
+The terminal function $V_k(s,d)=W_k(d)$ ignores the state. Define
+\[
+ b(l,r,k)=(A^l B A^r V_k)(e,1).
+\]
+The first two lengths count the positions to the left and right of a marked sign; $k$ is an auxiliary unrestricted walk length, not a new restriction on the key. In particular $b(i-1,n-i,0)=D_i$ by literal enumeration. Only this identity with $k=0$ is required for the conclusion.
+
+The five-state table gives the operator identity
+\[
+ A^5=A^3+UA^2+A.
+\]
+It can be checked by expanding the five rows on an arbitrary function $v$; this is the lemma \texttt{char5} in \texttt{Transfer.lean}. Since $UV_k=V_{k+1}$, and all relevant operators commute with $U$, it yields
+\begin{align*}
+ b(l+5,r,k)&=b(l+3,r,k)+b(l+2,r,k+1)+b(l+1,r,k),\\
+ b(l,r+5,k)&=b(l,r+3,k)+b(l,r+2,k+1)+b(l,r+1,k).
+\end{align*}
+The point of introducing the auxiliary walk is that every coefficient of these recurrences is positive.
+
+\section{A finite certificate for infinitely many auxiliary lengths}
+Set $\epsilon(l,r)=-1$ when $l=2$ or $r=2$ and $+1$ otherwise. We prove the stronger inequality $\epsilon(l,r)b(l,r,k)>0$ whenever
+\[
+ l+r\ge8\ \text{or}\ l\ge5\ \text{or}\ r\ge5,\qquad
+ k\equiv l+r\pmod 2.
+\]
+If $l\ge9$, the three smaller left lengths in the recurrence are each at least five. They preserve eligibility and the value of $\epsilon$; the changed auxiliary length in the middle term preserves the parity condition. The same applies on the right. Strong induction on $l+r$ therefore reduces the claim to $0\le l,r\le8$ and the eligible pairs there. The finite check must cover \emph{every} admissible $k$, not just a range of sample lengths.
+
+Put $p=(l+r)\bmod2$, $k=2m+p$, and $w_j=W_{2m+p}(p+2j)$. Symmetry and parity of $W$ reduce the terminal values to these $w_j$ or zero. Applying the same five-state table symbolically produces a finite list of integers $c_j$ such that
+\[
+ \epsilon(l,r)b(l,r,2m+p)=\sum_jc_jw_j .
+\]
+Use the identity
+\[
+ (m+p+j+1)w_{j+1}=(m-j)w_j,\qquad w_0>0.
+\]
+This identity follows from the binomial count for unrestricted sign walks, with zero outside their range. It also holds at $j\ge m$; no division by a vanishing walk count is necessary. Only the factor $m+p+j+1$ is used as a denominator.
+
+For a coefficient list $c_j,c_{j+1},\ldots$, define a pair of integer polynomials $N_j(X),E_j(X)$ backwards. Start with $(0,1)$ at the end of the list and set
+\[
+ E_j=(X+p+j+1)E_{j+1},\qquad
+ N_j=c_j E_j+(X-j)N_{j+1}.
+\]
+Repeated substitution of the walk identity gives
+\[
+ E_0(m)\sum_jc_jw_j=N_0(m)w_0 .
+\]
+All denominator factors are positive at each integer $m\ge0$. For every eligible pair with lengths from zero to eight, the finite certificate checks that the constant coefficient of $N_0$ is positive and its remaining coefficients are nonnegative. This proves strict positivity for all $m\ge0$.
+
+Here is one row, $(l,r)=(2,6)$, for which $p=0$ and $\epsilon=-1$. The signed coefficient list is $(1,1,-2)$ and the construction gives
+\[
+ N_0(X)=6+23X+7X^2,\qquad E_0(X)=(X+1)(X+2)(X+3).
+\]
+Although the original mixture includes a negative coefficient, the numerator is positive for all nonnegative $X$. The companion CSV lists every one of the 57 eligible pairs, including numerator and denominator coefficients, and the standalone Python script regenerates them using integer arithmetic. In Lean the bounded check is \texttt{small}, the algebraic interpretation \texttt{accepted}, and the induction \texttt{sign\_all}.
+
+For the original word take $l=i-1$, $r=n-i$, $k=0$. Since $n$ is odd and $n\ge9$, the required parity and eligibility hold. Thus $D_i$ is negative exactly when $i-1=2$ or $n-i=2$. At least one legal key exists, for instance the alternating word beginning and ending true. The sign argument establishes unique optimality. \(\square\)
+
+\section{Reproduction and scope}
+The formal proof in \texttt{Transfer.lean}, \texttt{Walk.lean}, \texttt{Profile.lean}, \texttt{Certificate.lean}, \texttt{Sign.lean}, \texttt{Semantics.lean}, \texttt{Main.lean}, and \texttt{TeacherFinal.lean} proves the result for arbitrary odd $n\ge9$. It checks literal key semantics, the nonzero key count, the recurrence, coefficient positivity, and the strict optimum. In particular \texttt{M.teacher\_unique} is the final declaration. No Fourier estimate or finite upper cut-off on $n$ is needed. The previous analytical draft is preserved separately; the present note follows the exact certified proof.
+
+The theoretical pattern for this weighting was identified in the original article. This note claims only the stated fixed-weight theorem; no proof of the general weighted conjecture, no claim of absolute bibliographic priority, and no peer review is implied. Human review is required before publication.
+
+\begin{thebibliography}{9}
+\bibitem{miyadera} R. Miyadera. \emph{A habit of a teacher: an exact formula for a weighted version and a computer-assisted proof of the original puzzle}. arXiv:2612.00079v1 (2026), \S8, Table 1. \href{https://arxiv.org/html/2612.00079v1\#S8}{Original paper}.
+\end{thebibliography}
+\end{document}
