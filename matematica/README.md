@@ -2,6 +2,10 @@
 
 Acervo de pesquisa matemática assistida por IA, organizado em sete contribuições: manuscritos, demonstrações em Lean 4, certificados portáteis, valores exatos, código de verificação e registros de compilação independente. O acervo foi consolidado em 26/12/2026 e disponibilizado aqui como material de pesquisa para revisão humana. **Não é uma publicação revisada por pares nem uma reivindicação definitiva de prioridade.**
 
+## Depósito público na Hexagon — 28/12/2026
+
+London: [Forcing finite graphs from star forests in London's degree-preserving game](https://hexagonmath.org/2612.10536v1), v1, de Hugo Penna de Bediaga Hickman. O [índice de fontes do depósito](https://hexagonmath.org/src/2612.10536v1/files) inclui o manuscrito TeX e o certificado Lean ancilar da versão ampliada, distintos da nota anterior preservada abaixo. O depósito não equivale a revisão por pares ou confirmação de primazia; a Hexagon não verifica o Lean ancilar. Os demais seis trabalhos são manuscritos de pesquisa em preparação.
+
 ## Revisão de 28/12/2026
 
 A [revisão de 28/12](revisao_2026-12-28/LEIA-ME_2812.md) documenta sete novas recompilações limpas de 86 arquivos Lean e 18 declarações. Os [registros de recompilação](revisao_2026-12-28/recibos_2812/Auditoria.json), [certificados portáteis](revisao_2026-12-28/certificados_atualizados/) e [manifesto SHA-256](revisao_2026-12-28/SHA256SUMS.txt) acompanham a revisão. Os três manuscritos atualizados abaixo são a leitura recomendada; os documentos anteriores foram preservados. As 86 fontes Lean desta revisão são idênticas às já presentes em `casos/`. As notas de escopo não estabelecem primazia científica.
